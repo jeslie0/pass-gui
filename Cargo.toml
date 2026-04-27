@@ -1,0 +1,19 @@
+[package]
+name = "pass-gui"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.33.3"
+egui = "0.33.3"
+fuzzy-matcher = "0.3.7"
+
+[package.metadata.deb]
+maintainer = "James Leslie jamesleslie@posteo.net"
+copyright = "2026 James Leslie"
+depends = "libc6, libxkbcommon0, libgl1, libwayland-client0"
+section = "utility"
+priority = "optional"
+assets = [
+       ["target/release/pass-gui", "/usr/bin/pass-gui", "755"]
+]

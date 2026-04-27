@@ -1,0 +1,15 @@
+FROM ubuntu:24.04
+
+RUN apt update --yes \
+    && apt upgrade --yes \
+    && apt install --yes --no-install-recommends \
+    curl \
+    ca-certificates \
+    build-essential \
+  libwayland-client0 \
+  libxkbcommon0 \
+  libgl1
+
+RUN curl https://sh.rustup.rs -sSf | sh -s -- -y
+
+ENV PATH="/root/.cargo/bin:${PATH}"
